@@ -20,7 +20,6 @@ services:
       - ./surreal_data:/mydata
     environment:
       - SURREAL_EXPERIMENTAL_GRAPHQL=true
-    restart: unless-stopped
     pull_policy: missing
 
   open_notebook:
@@ -63,7 +62,6 @@ services:
     depends_on:
       surrealdb:
         condition: service_started
-    restart: unless-stopped
     pull_policy: never
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://localhost:5055/api/config"]
